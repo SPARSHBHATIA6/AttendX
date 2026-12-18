@@ -1,7 +1,7 @@
 import base64
 import json
 import streamlit as st
-
+import os
 from supabase import create_client, Client
 from urllib.parse import urlparse
 
@@ -17,9 +17,17 @@ def _jwt_role(key):
         return None
 
 
-url = st.secrets["SUPABASE_URL"].strip().rstrip("/")
-key = st.secrets["SUPABASE_KEY"].strip()
+def get_secret(name):
+    value = os.getenv(name)
 
+    if value:
+        return value
+
+    return st.secrets[name]
+
+
+url = get_secret("SUPABASE_URL").strip().rstrip("/")
+key = get_secret("SUPABASE_KEY").strip()
 parsed_url = urlparse(url)
 
 if parsed_url.scheme != "https" or not parsed_url.netloc:
