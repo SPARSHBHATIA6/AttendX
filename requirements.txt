@@ -1,8 +1,9 @@
-﻿streamlit
+﻿--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit
 numpy
 pandas
 dlib
-cmake
 face-recognition-models
 insightface
 onnx
@@ -11,7 +12,7 @@ opencv-python-headless
 Pillow
 librosa
 Resemblyzer
-torch
+torch==2.6.0+cpu
 soundfile
 scipy
 scikit-learn
