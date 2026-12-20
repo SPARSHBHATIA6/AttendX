@@ -1,4 +1,6 @@
-﻿--extra-index-url https://download.pytorch.org/whl/cpu
+﻿
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cpu
 
 streamlit
 numpy
@@ -8,7 +10,7 @@ face-recognition-models==0.3.0
 opencv-python-headless
 Pillow
 librosa
-Resemblyzer
+Resemblyzer==0.1.4
 torch==2.16.0+cpu
 soundfile
 scipy
